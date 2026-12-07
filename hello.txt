@@ -1,0 +1,89 @@
+## DP Based Solution to LCS
+
+Let **i** and **j** be indices in the strings X and Y respectively.
+
+X = [x₁, x₂, x₃, ..., xₙ]
+
+Y = [y₁, y₂, y₃, ..., yₘ]
+
+Let **L(i, j)** represent the length of the LCS of the first i characters of X and the first j characters of Y.
+
+We start from index 1 to n in X, and 1 to m in Y.
+
+---
+
+## Initialization (Base Condition)
+
+L(i, j) = 0, if i = 0 or j = 0
+
+i = 0 means the first string is **exhausted** (empty). If either one of the two strings is empty, the LCS length is **zero**.
+
+---
+
+## Recurrence
+
+```
+L(i, j) = 1 + L(i−1, j−1),            if X[i] == Y[j]
+
+L(i, j) = max { L(i−1, j), L(i, j−1) },  if X[i] ≠ Y[j]
+```
+
+### Case 1: X[i] = Y[j]
+
+X = "ABBCDCCABA"
+
+Y = "CBDADCBDAA"
+
+The i-th and j-th characters are the same (A and A). If the characters match, we **definitely include them**, and we move ahead in both strings: 1 + L(i−1, j−1).
+
+### Case 2: X[i] ≠ Y[j]
+
+X = "ABDBBCCADB"
+
+Y = "BDBCAAABDCD"
+
+When the characters do not match, we move ahead in only one string at a time, and take the max of the two options:
+
+max { L(i−1, j), L(i, j−1) }
+
+- L(i−1, j): skip the last character of X
+- L(i, j−1): skip the last character of Y
+
+---
+
+## Overlapping Sub-problems
+
+|X| = n, |Y| = m
+
+```
+                      LCS(m, n)
+                     /    |    \
+        LCS(m−1, n−1)  LCS(m−1, n)  LCS(m, n−1)
+```
+
+Here three sub-problems can occur, and they overlap.
+
+Example: |X| = 4, |Y| = 5
+
+```
+                        LCS(4, 5)
+                       /         \
+                 LCS(3, 4)       LCS(4, 4)
+                 /       \       /        \
+          LCS(2, 3)  LCS(2, 4)  LCS(3, 4)  LCS(3, 5)
+                                  ...
+```
+
+LCS(3, 4), LCS(3, 3), LCS(2, 4) and others are calculated again and again in different branches. So the sub-problems are **overlapping**, and DP will help.
+
+---
+
+## Example: Top-Down (Memoization / Recurrence)
+
+X = "ABBAB"
+
+Y = "ACBAB"
+
+**LCS = "ABAB"**
+
+**Length = 4**
